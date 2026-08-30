@@ -9,6 +9,10 @@
 ## ✨ Key Features
 
 - **Real-time Activity Tracking** - Monitors active window usage on your PC
+- **Computer State Tracking** - Records `online` / `idle` / `offline` windows using keyboard/mouse activity
+- **Interactive Timeline** - Gantt-style day view of computer state and app sessions
+- **Daily / Weekly / Monthly Statistics** - Rollups with KPIs, day-of-week breakdown, and top apps
+- **Calendar View** - GitHub-style yearly heatmap plus monthly hours chart
 - **Interactive Dashboards** - Visualize your digital habits with charts and analytics
 - **AI-Powered Insights** - Natural language chatbot answers questions about your usage patterns
 - **Smart Filtering** - Filter data by app, date, time, and custom criteria
@@ -96,14 +100,18 @@ pc_activity_analyzer/
 ├── README.md                   # Project documentation
 ├── styles.css                  # Custom Streamlit styles
 ├── data/
-│   └── usage_log.csv           # Generated usage data
+│   ├── usage_log.csv           # Generated per-window usage data
+│   └── state_log.csv           # Generated computer-state log (online/idle/offline)
 ├── chroma_db/
 │   └── chroma.sqlite3          # ChromaDB vector database
 ├── components/
 │   ├── ai_chat.py              # AI chatbot UI component
 │   ├── analytics.py            # Analytics dashboard component
+│   ├── calendar_view.py        # Calendar heatmap page
 │   ├── dashboard.py            # Main dashboard component
-│   └── settings.py             # Settings and configuration UI
+│   ├── settings.py             # Settings and configuration UI
+│   ├── statistics.py           # Daily/weekly/monthly statistics page
+│   └── timeline.py             # Interactive timeline page
 ├── chatbot/
 │   ├── data_loader.py          # Data loading utilities
 │   ├── data_processing.py      # Data processing helpers
@@ -117,7 +125,8 @@ pc_activity_analyzer/
 ├── utils/
 │   ├── data_loader.py          # General data loading utilities
 │   ├── helpers.py              # Common helper functions
-│   └── instance.py             # Singleton pattern helpers
+│   ├── instance.py             # Singleton pattern helpers
+│   └── state_tracker.py        # Windows idle-time helper (GetLastInputInfo)
 └── images/                     # Screenshots and documentation assets
 ```
 
@@ -171,6 +180,9 @@ Open your browser and navigate to `http://localhost:8501`
 ### 4. Explore Features
 - **Dashboard** - View your usage statistics and trends
 - **Analytics** - Dive deeper into your digital habits
+- **Timeline** - Interactive Gantt-style view of computer state and app sessions per day
+- **Statistics** - Daily, weekly, and monthly rollups with KPIs and top apps
+- **Calendar** - GitHub-style yearly activity heatmap
 - **AI Chat** - Ask questions about your usage patterns
 - **Settings** - Configure filters and export options
 
